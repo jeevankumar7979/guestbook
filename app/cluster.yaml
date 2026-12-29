@@ -1,0 +1,26 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: argocd
+  region: ap-south-2
+  version: "1.37"
+
+vpc:
+  id: "vpc-04582c07208cebee5"
+  subnets:
+    public:
+      ap-south-2a:
+        id: subnet-0ff14b60148b8635e
+      ap-south-2b:
+        id: subnet-001970907f1b52bf0
+
+managedNodeGroups:          # AWS manages node updates and replacement
+  - name: public-ng-1
+    instanceType: t3.medium
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 1
+    subnets:
+      - ap-south-2a
+      - ap-south-2b
